@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riz Studio — 16-Bit Pixel Art &amp; HD B-Roll Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-tag">16-BIT &amp; HD STUDIO</div>
+      <h1>Riz Studio</h1>
+      <p>Video refleksi &amp; b-roll bertema malam tenang</p>
+    </div>
+
+    <nav class="nav-menu" aria-label="Menu Utama Studio">
+      <button type="button" class="nav-item active" data-view="home">
+        <span class="nav-step">01</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button type="button" class="nav-item" data-view="templates">
+        <span class="nav-step">02</span>
+        <span class="nav-label">Templates</span>
+      </button>
+      <button type="button" class="nav-item" data-view="caption">
+        <span class="nav-step">03</span>
+        <span class="nav-label">Caption Generator</span>
+      </button>
+      <button type="button" class="nav-item" data-view="studio">
+        <span class="nav-step">04</span>
+        <span class="nav-label">Create Studio</span>
+      </button>
+      <button type="button" class="nav-item" data-view="preview">
+        <span class="nav-step">05</span>
+        <span class="nav-label">Preview 9:16</span>
+      </button>
+      <button type="button" class="nav-item" data-view="export">
+        <span class="nav-step">06</span>
+        <span class="nav-label">Export</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-pill">Format Utama: 9:16 Reels</div>
+      <button type="button" id="quickPreview916Btn" class="secondary small-btn">Buka Preview 9:16</button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <section id="view-home" class="view-panel active">
+      <div class="panel-head">
+        <div>
+          <h2>1. Home — Studio &amp; Template Unggulan</h2>
+          <p>Pengguna membuka studio dan melihat template unggulan yang selaras dengan nuansa malam, hujan, dan ketenangan.</p>
+        </div>
+        <button type="button" class="action-btn" data-jump="templates">Lihat Semua Template</button>
+      </div>
+
+      <div class="featured-grid" id="featuredTemplatesGrid"></div>
+    </section>
+
+    <section id="view-templates" class="view-panel">
+      <div class="panel-head">
+        <div>
+          <h2>2. Templates — Kategori &amp; Desain</h2>
+          <p>Pilih kategori latar serta desain visual yang diinginkan, lalu langsung kirim ke Create Studio.</p>
+        </div>
+        <div class="filter-tabs" id="categoryTabs">
+          <button type="button" class="filter-chip active" data-cat="all">Semua</button>
+          <button type="button" class="filter-chip" data-cat="pixel">16-Bit Pixel</button>
+          <button type="button" class="filter-chip" data-cat="hd">HD Mood</button>
+          <button type="button" class="filter-chip" data-cat="nature">Alam &amp; Malam</button>
+        </div>
+      </div>
+
+      <div class="template-grid" id="allTemplatesGrid"></div>
+    </section>
+
+    <section id="view-caption" class="view-panel">
+      <div class="panel-head">
+        <div>
+          <h2>3. Caption Generator</h2>
+          <p>Menghasilkan hook, caption, dan tagar TikTok yang langsung menyatu sesuai suasana video.</p>
+        </div>
+        <button type="button" id="generateCaptionSetBtn" class="action-btn">Generate Paket Baru</button>
+      </div>
+
+      <div class="caption-builder">
+        <div class="row-2">
+          <div class="group">
+            <label for="moodTopicSelect">Nuansa / Topik Video</label>
+            <select id="moodTopicSelect">
+              <option value="tenang" selected>Malam Tenang &amp; Pulih</option>
+              <option value="hujan">Hujan &amp; Pikiran Penuh</option>
+              <option value="perjalanan">Perjalanan Pulang &amp; Proses</option>
+              <option value="sendiri">Menikmati Waktu Sendiri</option>
+            </select>
+          </div>
+          <div class="group">
+            <label for="hookStyleSelect">Gaya Hook</label>
+            <select id="hookStyleSelect">
+              <option value="soft" selected>Tenang &amp; Reflektif</option>
+              <option value="direct">Jujur &amp; Mengena</option>
+              <option value="poetic">Puitis Singkat</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="caption-card">
+          <div class="card-top">
+            <span>Hook Video (3 Detik Pertama)</span>
+            <button type="button" id="applyHookToQuoteBtn" class="mini-btn">Pakai ke Teks Video</button>
+          </div>
+          <p id="generatedHookText" class="gen-output"></p>
+        </div>
+
+        <div class="caption-card">
+          <div class="card-top">
+            <span>Caption + Tagar TikTok (Siap Posting)</span>
+            <button type="button" id="copyCaptionBtn" class="mini-btn">Salin Caption + Tag</button>
+          </div>
+          <p id="generatedCaptionText" class="gen-output"></p>
+          <p id="generatedHashtagText" class="gen-output tags"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-studio" class="view-panel">
+      <div class="panel-head">
+        <div>
+          <h2>4. Create Studio</h2>
+          <p>Menggabungkan background, teks, warna, dan efek secara langsung pada kanvas.</p>
+        </div>
+        <button type="button" class="action-btn" data-jump="preview">Cek Preview 9:16</button>
+      </div>
+
+      <div class="controls studio-embedded">
+        <div class="header-bar">
+          <h3>Pengaturan Lapisan Video</h3>
+          <button type="button" id="resetAllBtn" class="mini-btn" title="Kembalikan semua pengaturan ke awal">Reset Default</button>
+        </div>
+
+        <div class="group">
+          <label>Preset Gaya Cepat</label>
+          <div class="preset-grid">
+            <button type="button" id="presetMinimalBtn" class="preset-btn">Minimalis</button>
+            <button type="button" id="presetCinematicBtn" class="preset-btn">Sinematik</button>
+            <button type="button" id="presetRetroBtn" class="preset-btn">Retro</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="aspectSelect">Rasio Kanvas (Pratinjau 1080p · Rekam HD 1440p)</label>
+          <select id="aspectSelect">
+            <option value="9:16" selected>9:16 Reels / Story (1080×1920 · Rekam 1440×2560)</option>
+            <option value="4:5">4:5 Feed Portrait (1080×1350 · Rekam 1440×1800)</option>
+            <option value="1:1">1:1 Feed Square (1080×1080 · Rekam 1440×1440)</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label for="visualModeSelect">Gaya Visual Latar</label>
+          <select id="visualModeSelect">
+            <option value="pixel" selected>16-Bit Pixel Art (15 Scene Klasik)</option>
+            <option value="hd_mono_grain">HD: Deep Monochrome &amp; Grain</option>
+            <option value="hd_cinematic_light">HD: Cinematic Light &amp; Shadow</option>
+            <option value="hd_mesh_gradient">HD: Abstract Gradient &amp; Mesh</option>
+            <option value="hd_editorial">HD: Editorial Minimalist</option>
+            <option value="hd_retro_film">HD: Retro Film / Analog Camcorder</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="group" id="subThemeGroup">
+            <label id="subThemeLabel" for="subThemeSelect">Sub-Tema / Scene</label>
+            <select id="subThemeSelect"></select>
+          </div>
+
+          <div class="group">
+            <label for="paletteSelect">Palet Warna (5 Tema)</label>
+            <select id="paletteSelect">
+              <option value="navy">Midnight Navy</option>
+              <option value="mono">Monochrome Noir</option>
+              <option value="dusk">Deep Indigo</option>
+              <option value="sunset">Warm Sunset (Senja Hangat)</option>
+              <option value="sage">Forest Sage (Hutan Malam)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="group">
+            <label for="fontSelect">Tipografi</label>
+            <select id="fontSelect">
+              <option value="sans">Modern Sans</option>
+              <option value="mono">Retro Mono</option>
+            </select>
+          </div>
+
+          <div class="group">
+            <label for="alignSelect">Perataan Teks</label>
+            <select id="alignSelect">
+              <option value="center" selected>Tengah (Center)</option>
+              <option value="left">Rata Kiri (Left)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="group">
+            <div class="label-row">
+              <label for="fontSizeSlider">Ukuran Font</label>
+              <span id="fontSizeVal" class="val-badge">42px</span>
+            </div>
+            <input type="range" id="fontSizeSlider" min="28" max="68" value="42">
+          </div>
+
+          <div class="group">
+            <div class="label-row">
+              <label for="posYSlider">Posisi Tinggi</label>
+              <span id="posYVal" class="val-badge">39%</span>
+            </div>
+            <input type="range" id="posYSlider" min="18" max="76" value="39">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="group">
+            <div class="label-row">
+              <label for="lineSpacingSlider">Jarak Baris</label>
+              <span id="lineSpacingVal" class="val-badge">1.50x</span>
+            </div>
+            <input type="range" id="lineSpacingSlider" min="1.15" max="2.20" step="0.05" value="1.50">
+          </div>
+
+          <div class="group">
+            <div class="label-row">
+              <label for="darknessSlider">Kegelapan Overlay</label>
+              <span id="darknessVal" class="val-badge">35%</span>
+            </div>
+            <input type="range" id="darknessSlider" min="0" max="85" value="35">
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="label-row">
+            <label for="crossfadeSlider">Durasi Crossfade Latar</label>
+            <span id="crossfadeVal" class="val-badge">0.65s</span>
+          </div>
+          <input type="range" id="crossfadeSlider" min="0.30" max="1.50" step="0.05" value="0.65">
+        </div>
+
+        <div class="group">
+          <label for="headlineInput">Judul Utama (Atas, opsional, *kata* untuk aksen)</label>
+          <input type="text" id="headlineInput" placeholder="Contoh: Catatan *Malam* Ini">
+        </div>
+
+        <div class="group">
+          <div class="label-row">
+            <label for="quoteInput">Teks Kata-Kata (apit *kata* untuk aksen warna)</label>
+            <button type="button" id="randomQuoteBtn" class="mini-btn">Acak Kalimat</button>
+          </div>
+          <textarea id="quoteInput">Makin ke sini, ternyata yang dicari bukan lagi suasana yang ramai, tapi pikiran yang *tenang*.</textarea>
+        </div>
+
+        <div class="group">
+          <label for="subtextInput">Subteks Kecil (Bawah, opsional, *kata* untuk aksen)</label>
+          <input type="text" id="subtextInput" placeholder="Contoh: Tarik napas pelan sebelum *istirahat*.">
+        </div>
+
+        <div class="row-2">
+          <div class="group">
+            <label for="textAnimSelect">Animasi Teks</label>
+            <select id="textAnimSelect">
+              <option value="stagger" selected>Muncul Per Baris</option>
+              <option value="typewriter">Mesin Ketik (Typewriter)</option>
+              <option value="none">Statis (Langsung Muncul)</option>
+            </select>
+          </div>
+
+          <div class="group">
+            <label for="watermarkInput">Watermark Akun (Auto-Save)</label>
+            <input type="text" id="watermarkInput" placeholder="Contoh: @catatankecil">
+          </div>
+        </div>
+
+        <div class="audio-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="rainAudio">
+            Suara Hujan Ambient (Web Audio, ikut terekam)
+          </label>
+          <div class="group">
+            <div class="label-row">
+              <label for="rainVolSlider">Volume Audio Hujan</label>
+              <span id="rainVolVal" class="val-badge">45%</span>
+            </div>
+            <input type="range" id="rainVolSlider" min="5" max="100" value="45">
+          </div>
+        </div>
+
+        <div class="checkbox-list">
+          <label class="checkbox-row">
+            <input type="checkbox" id="autoSwapScene">
+            Ganti sub-tema otomatis di tengah durasi rekaman
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="textBackdrop">
+            Kotak latar belakang transparan lembut di belakang teks
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="cameraSway" checked>
+            Gerakan Kamera Napas Halus (Subtle Camera Sway)
+          </label>
+          <label class="checkbox-row" id="pixelRainRow">
+            <input type="checkbox" id="pixelRain">
+            Hujan Rintik Piksel (Pixel Rain)
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="filmGrain" checked>
+            Efek Film Grain &amp; Debu Cahaya Tipis
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="loopFadeOut" checked>
+            Fade-out teks di 1 detik terakhir (mulus untuk Loop)
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="showDivider" checked>
+            Garis pemisah horizontal tipis di atas teks
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="showText" checked>
+            Tampilkan teks di video
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="safeZone">
+            Pratinjau garis Safe Zone Instagram
+          </label>
+        </div>
+
+        <div class="group">
+          <label for="durationSelect">Durasi Rekam</label>
+          <select id="durationSelect">
+            <option value="6">6 Detik</option>
+            <option value="8" selected>8 Detik (Standar Reels)</option>
+            <option value="10">10 Detik</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-preview" class="view-panel">
+      <div class="panel-head">
+        <div>
+          <h2>5. Preview — Pemeriksaan Video 9:16</h2>
+          <p>Memeriksa hasil video dalam format vertikal 9:16 sebelum diunduh.</p>
+        </div>
+        <button type="button" id="previewReplayBtn" class="secondary small-btn">Ulang Animasi</button>
+      </div>
+
+      <div class="preview-check-box">
+        <div class="spec-list">
+          <div class="spec-item">
+            <span>Format Target</span>
+            <strong id="previewSpecFormat">9:16 Vertikal (Reels / Story)</strong>
+          </div>
+          <div class="spec-item">
+            <span>Latar &amp; Palet</span>
+            <strong id="previewSpecTheme">16-Bit Pixel Art · Midnight Navy</strong>
+          </div>
+          <div class="spec-item">
+            <span>Durasi Loop</span>
+            <strong id="previewSpecDuration">8 Detik</strong>
+          </div>
+        </div>
+
+        <div class="checkbox-list">
+          <label class="checkbox-row">
+            <input type="checkbox" id="previewSafeZoneToggle">
+            Tampilkan garis panduan Safe Zone 9:16
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="previewRainToggle">
+            Aktifkan suara hujan saat memeriksa video
+          </label>
+        </div>
+
+        <button type="button" class="action-btn" data-jump="export">Lanjut ke Export</button>
+      </div>
+    </section>
+
+    <section id="view-export" class="view-panel">
+      <div class="panel-head">
+        <div>
+          <h2>6. Export — Unduh Cover PNG atau Video MP4</h2>
+          <p>Simpan gambar sampul beresolusi tinggi atau rekam video berdurasi penuh.</p>
+        </div>
+      </div>
+
+      <div class="export-box">
+        <div class="btn-row">
+          <div class="btn-grid-2">
+            <button type="button" id="replayBtn" class="secondary">Ulang Animasi</button>
+            <button type="button" id="pngBtn" class="secondary">Unduh Cover PNG</button>
+          </div>
+          <button type="button" id="recordBtn">Rekam &amp; Unduh Video HD</button>
+        </div>
+        <p id="codecHint" class="hint">Semua pengaturan &amp; watermark otomatis tersimpan. Klik dua kali pada slider mana pun untuk reset.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="preview-stage">
+    <div id="previewContainer" class="preview-container">
+      <canvas id="reelsCanvas" width="1080" height="1920"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
